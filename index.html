@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AURA: A Multi-Modal Medical Agent for Understanding, Reasoning & Annotation</title>
+  <meta name="description" content="AURA: a multi-modal medical agent that performs report generation, grounding, VQA, segmentation, counterfactual editing and self-evaluation." />
+  <link rel="preload" href="style.css" as="style" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <!-- Social cards -->
+  <meta property="og:title" content="AURA: A Multi-Modal Medical Agent" />
+  <meta property="og:description" content="Agentic system for visual-linguistic explanations, counterfactuals, and clinical reasoning." />
+  <meta property="og:image" content="images/teaser-clinical.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <!-- Sticky top navigation -->
+  <header class="site-header">
+    <nav class="container nav">
+      <a class="brand" href="#top">AURA</a>
+      <ul class="nav-links">
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#system">System</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#citation">Citation</a></li>
+        <button class="theme-toggle" type="button" aria-label="Toggle color scheme">
+          <span class="sun" aria-hidden="true">☀️</span>
+          <span class="moon" aria-hidden="true">🌙</span>
+        </button>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>AURA: <span class="mute">A Multi-Modal Medical Agent for Understanding, Reasoning & Annotation</span></h1>
+        <p class="authors">
+          <a href="https://nimafathi.github.io/" target="_blank" rel="noopener">Nima Fathi</a>,
+          Amar Kumar,
+          Tal Arbel
+        </p>
+        <p class="affils">McGill University • Mila – Quebec AI Institute</p>
+        <p class="venue">Preprint, 2025</p>
+
+        <div class="cta">
+          <a class="btn" href="https://arxiv.org/abs/2507.16940" target="_blank" rel="noopener">ArXiv</a>
+          <a class="btn" href="https://github.com/NimaFathi/AURA" target="_blank" rel="noopener">Code</a>
+          <a class="btn" href="https://drive.google.com/file/d/1gyFcB6ujnughxH-u1D67tzGhb6V4rgYv/view?usp=drive_link" target="_blank" rel="noopener">poster</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="images/hero-logo.png" alt="AURA logo" />
+      </div>
+    </section>
+
+    <!-- Abstract -->
+    <section id="abstract" class="section">
+      <h2>Abstract</h2>
+      <p>
+        Agentic AI offers a path from single-task tools to integrated decision support in clinical imaging. We introduce <strong>AURA</strong>,
+        a multi-modal medical agent that performs visual-linguistic explanation (VLE), report generation, grounding, VQA, segmentation,
+        and counterfactual editing—while self-evaluating its outputs and autonomously selecting the right tool for each case.
+        AURA coordinates modules such as RadEdit and PRISM to propose and test hypotheses through counterfactual simulation,
+        aiming for faithful, interpretable, and clinically aligned reasoning.
+      </p>
+      <figure>
+        <img src="images/scenario.jpg" alt="Clinical teaser with VLE overlays" />
+        <figcaption>Teaser: AURA produces visual–linguistic explanations and counterfactuals to justify predictions accross different tasks.</figcaption>
+      </figure>
+    </section>
+
+    <!-- System Overview -->
+    <section id="system" class="section">
+      <h2>System Overview</h2>
+      <p>
+        AURA is a modular, multi-agent system. A Planner routes requests to specialist tools (Report, Grounding, Segmentation, Counterfactual),
+        aggregates evidence, and produces a coherent explanation. A self-evaluation loop compares predictions against evidence maps and difference
+        masks to detect failure modes and trigger refinement.
+      </p>
+      <figure>
+        <img src="images/system-overview.jpg" alt="System overview: planner, tools, and feedback loop" />
+        <figcaption>Architecture: Planner + Tools (Report, Grounding, Segmentation, Counterfactual) with self-evaluation feedback.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="capabilities" class="section grid-1">
+      <div>
+        <h3>Visual–Linguistic Explanations (VLE)</h3>
+        <p>
+          Generate aligned text and spatial evidence overlays; justify findings by highlighting supporting regions and uncertainty.
+        </p>
+        <figure>
+          <img src="images/vle-examples.jpg" alt="Examples of VLE overlays" />
+          <figcaption>Example VLEs on chest X-rays with explanatory captions.</figcaption>
+        </figure>
+      </div>
+      <!-- <div>
+        <h3>Counterfactual Editing</h3>
+        <p>
+          With <em>RadEdit</em> and <em>PRISM</em>, AURA proposes pathology-level edits to test causal hypotheses and reveal decision boundaries.
+        </p>
+        <figure>
+          <img src="images/counterfactuals.jpg" alt="Counterfactual edits via RadEdit/PRISM" />
+          <figcaption>Agent-driven edits with before/after overlays and difference maps.</figcaption>
+        </figure>
+      </div> -->
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="section">
+      <h2>Results</h2>
+    
+      <!-- 3.1 Dataset & Implementation -->
+      <p>
+        <strong>Dataset & Implementation.</strong> We evaluate on the held-out CheXpert test split, matching the PRISM data split for fairness.
+        AURA runs as an inference-time agent (no fine-tuning), using Qwen2.5-Coder-32B-Instruct for tool orchestration via programmatic
+        function calls (SmolAgents). Experiments use on-prem 2× NVIDIA A100 80GB, with adaptive parallelization when multiple GPUs are present.
+      </p>
+    
+      <!-- 3.2 CF Editing: Quantitative -->
+      <h3>Counterfactual Editing Performance</h3>
+      <p>
+        We compare single-CF and ensemble baselines for RadEdit/PRISM against AURA’s agent-driven generate→evaluate→select loop.
+        Metrics: Subject Identity Preservation (SIP; L1 distance), Counterfactual Prediction Gain (CPG; Δ classifier score),
+        Classifier Flip Rate (CFR; proportion flipped), and SSIM (similarity).
+      </p>
+    
+      <div class="table-wrap full-width" role="region" aria-label="Counterfactual editing results">
+        <table class="metrics-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>#CFs</th>
+              <th>CPG ↑</th>
+              <th>CFR ↑</th>
+              <th>SSIM ↑</th>
+              <th>SIP ↓</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>RadEdit</td>
+              <td>1</td>
+              <td>0.264</td>
+              <td>0.41</td>
+              <td>0.764</td>
+              <td>0.055</td>
+            </tr>
+            <tr>
+              <td>RadEdit-Ensemble</td>
+              <td>5</td>
+              <td>0.355</td>
+              <td>0.55</td>
+              <td>0.778</td>
+              <td>0.059</td>
+            </tr>
+            <tr>
+              <td>PRISM</td>
+              <td>1</td>
+              <td>0.418</td>
+              <td>0.67</td>
+              <td>0.648</td>
+              <td>0.081</td>
+            </tr>
+            <tr>
+              <td>PRISM-Ensemble</td>
+              <td>5</td>
+              <td>0.459</td>
+              <td>0.71</td>
+              <td>0.661</td>
+              <td>0.079</td>
+            </tr>
+            <tr>
+              <td><strong>AURA (agent)</strong></td>
+              <td><strong>5</strong></td>
+              <td><strong>0.443</strong></td>
+              <td><strong>0.71</strong></td>
+              <td><strong>0.740</strong></td>
+              <td><strong>0.060</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">AURA internally explores RadEdit/PRISM settings, self-evaluates candidates, and selects the best CF without external post-processing.</p>
+      </div>
+    
+      <!-- 3.3 Qualitative: Limited Pathology Knowledge -->
+      <h3>Adaptive Explanations under Limited Knowledge</h3>
+      <p>
+        With ambiguous or underspecified inputs, fixed prompts in editing tools often degrade output quality. AURA first gathers context
+        (e.g., projected findings via report/grounding), then proposes/evaluates multiple CFs to produce a faithful, clinically plausible explanation.
+      </p>
+      <figure>
+        <img src="images/limited-knowledge-examples.jpg" alt="Qualitative examples under limited pathology knowledge" />
+        <figcaption>
+          Qualitative examples (placeholders): AURA improves edits by adding context and self-evaluation before final selection.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Components -->
+    <section id="components" class="section">
+      <h2>Components & Reasoning Loop</h2>
+      <p>
+        The <strong>Planner</strong> evaluates uncertainty and directs the next action (e.g., request segmentation or attempt an edit),
+        then re-ranks candidate explanations through a scoring function combining coverage, faithfulness, and clinical plausibility.
+      </p>
+      <figure>
+        <img src="images/reasoning.png" alt="Reasoning loop / pipeline diagram" />
+        <figcaption>Reasoning loop with iterative refinement and self-evaluation triggers.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Citation -->
+    <section id="citation" class="section citation">
+      <h2>Citation</h2>
+      <pre><code>@article{fathi2025aura,
+  title   = {AURA: A Multi-Modal Medical Agent for Understanding, Reasoning & Annotation},
+  author  = {Fathi, Nima and Kumar, Amar and Arbel, Tal},
+  journal = {arXiv preprint arXiv:2507.16940},
+  year    = {2025}
+}</code></pre>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2025 AURA Authors. This website is adapted from our <a href="https://hdlm-colm.github.io/" target="_blank" rel="noopener">HDML project page style.</a></p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const key = "aura-theme";
+      const stored = localStorage.getItem(key);
+  
+      // 1) initial theme: stored -> OS preference -> dark (fallback)
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const initial = stored || (prefersDark ? "dark" : "light");
+      root.setAttribute("data-theme", initial);
+  
+      // 2) toggle handler
+      const btn = document.querySelector(".theme-toggle");
+      const setIcon = () => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        btn.classList.toggle("is-dark", isDark);
+      };
+      setIcon();
+  
+      btn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem(key, next);
+        setIcon();
+      });
+    })();
+  </script>
+</body>
+</html>
