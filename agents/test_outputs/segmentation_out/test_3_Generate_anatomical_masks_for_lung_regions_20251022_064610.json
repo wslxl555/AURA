@@ -1,0 +1,79 @@
+{
+  "timestamp": "20251022_064610",
+  "test_number": 3,
+  "prompt": "Generate anatomical masks for lung regions",
+  "expected_route": "anatomical_segmentation",
+  "result": {
+    "text": "Anatomical segmentation completed. Segmented regions: ['Left Lung', 'Right Lung']",
+    "answer": {
+      "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/images/normal.jpeg",
+      "mask_image": "<PIL.Image.Image image mode=L size=512x512 at 0x7FAC8DC6F850>",
+      "mask_path": "statics/output_segmentations/anatomical_mask_normal_20251022_064638.png",
+      "target_regions": [
+        "Left Lung",
+        "Right Lung"
+      ],
+      "available_regions": [
+        "Left Clavicle",
+        "Right Clavicle",
+        "Left Scapula",
+        "Right Scapula",
+        "Left Lung",
+        "Right Lung",
+        "Left Hilus Pulmonis",
+        "Right Hilus Pulmonis",
+        "Heart",
+        "Aorta",
+        "Facies Diaphragmatica",
+        "Mediastinum",
+        "Weasand",
+        "Spine"
+      ],
+      "coverage_percentage": 24.443817138671875,
+      "masked_pixels": 64078,
+      "total_pixels": 262144,
+      "mask_size": [
+        512,
+        512
+      ],
+      "segmentation_successful": true
+    },
+    "model": "PSPNet-TorchXRayVision",
+    "route": "anatomical_segmentation",
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/images/normal.jpeg",
+    "anatomical_mask": {
+      "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/images/normal.jpeg",
+      "mask_image": "<PIL.Image.Image image mode=L size=512x512 at 0x7FAC8DC6F850>",
+      "mask_path": "statics/output_segmentations/anatomical_mask_normal_20251022_064638.png",
+      "target_regions": [
+        "Left Lung",
+        "Right Lung"
+      ],
+      "available_regions": [
+        "Left Clavicle",
+        "Right Clavicle",
+        "Left Scapula",
+        "Right Scapula",
+        "Left Lung",
+        "Right Lung",
+        "Left Hilus Pulmonis",
+        "Right Hilus Pulmonis",
+        "Heart",
+        "Aorta",
+        "Facies Diaphragmatica",
+        "Mediastinum",
+        "Weasand",
+        "Spine"
+      ],
+      "coverage_percentage": 24.443817138671875,
+      "masked_pixels": 64078,
+      "total_pixels": 262144,
+      "mask_size": [
+        512,
+        512
+      ],
+      "segmentation_successful": true
+    }
+  },
+  "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/images/normal.jpeg"
+}

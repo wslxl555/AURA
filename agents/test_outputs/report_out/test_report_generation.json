@@ -1,0 +1,22 @@
+[
+  {
+    "thread_id": "dummy_thread",
+    "run_id": "dummy_run",
+    "case_number": 0,
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64542/study1/view1_frontal.jpg",
+    "ground_truth_label": "normal",
+    "llm_output": "The tip of the left PICC line is at the level of the cavoatrial junction. The lungs are clear. The cardiomediastinal silhouette is within normal limits. No acute osseous abnormalities.",
+    "route": "report",
+    "model": "CheXagent-8b"
+  },
+  {
+    "thread_id": "dummy_thread",
+    "run_id": "dummy_run",
+    "case_number": 1,
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64541/study1/view1_frontal.jpg",
+    "ground_truth_label": "cardiomegaly",
+    "llm_output": "The heart size is normal. The mediastinal and hilar contours are normal. The pulmonary vasculature is normal. The lungs are clear. No pleural effusion or pneumothorax is seen. There are no acute osseous abnormalities.",
+    "route": "report",
+    "model": "CheXagent-8b"
+  }
+]

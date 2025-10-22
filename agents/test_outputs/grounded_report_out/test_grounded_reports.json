@@ -1,0 +1,36 @@
+[
+  {
+    "thread_id": "dummy_thread_grounded",
+    "run_id": "dummy_run_grounded",
+    "case_number": 0,
+    "prompt_number": 1,
+    "prompt_text": "Generate a grounded report focusing on cardiomegaly and cardiac findings with visual annotations.",
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64542/study1/view1_frontal.jpg",
+    "ground_truth_label": "normal",
+    "llm_output": "I'm currently unable to generate a grounded radiology report with visual annotations due to a technical issue accessing the visual grounding model. Please try again later or contact technical support for further assistance.",
+    "route": "grounded_report",
+    "model": "CheXagent-8b",
+    "grounding_info": {
+      "report": "I'm currently unable to generate a grounded radiology report with visual annotations due to a technical issue accessing the visual grounding model. Please try again later or contact technical support for further assistance.",
+      "groundings": [],
+      "has_groundings": true
+    }
+  },
+  {
+    "thread_id": "dummy_thread_grounded",
+    "run_id": "dummy_run_grounded",
+    "case_number": 1,
+    "prompt_number": 1,
+    "prompt_text": "Generate a grounded report focusing on cardiomegaly and cardiac findings with visual annotations.",
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64541/study1/view1_frontal.jpg",
+    "ground_truth_label": "cardiomegaly",
+    "llm_output": "I'm unable to generate a grounded radiology report at this time due to a system error with the visual grounding model. Please check back later or ensure the required model is properly loaded to proceed with visual annotations. If you need a textual radiology report without visual grounding, let me know!",
+    "route": "grounded_report",
+    "model": "CheXagent-8b",
+    "grounding_info": {
+      "report": "I'm unable to generate a grounded radiology report at this time due to a system error with the visual grounding model. Please check back later or ensure the required model is properly loaded to proceed with visual annotations. If you need a textual radiology report without visual grounding, let me know!",
+      "groundings": [],
+      "has_groundings": true
+    }
+  }
+]

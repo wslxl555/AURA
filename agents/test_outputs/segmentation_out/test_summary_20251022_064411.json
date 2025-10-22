@@ -1,0 +1,44 @@
+{
+  "timestamp": "20251022_064411",
+  "total_tests": 3,
+  "successful_tests": 3,
+  "correct_routing": 3,
+  "results": [
+    {
+      "test": 1,
+      "prompt": "Detect pathologies in this chest X-ray",
+      "expected_route": "pathology_detection",
+      "actual_route": "pathology_detection",
+      "model": "TorchXRayVision-DenseNet121",
+      "success": true,
+      "routing_correct": true,
+      "saved_output_file": "/project/def-arbeltal/nat63/repos/aura_forked_private/agents/test_outputs/segmentation_out/test_1_Detect_pathologies_in_this_chest_X-ray_20251022_064411.json"
+    },
+    {
+      "test": 2,
+      "prompt": "Segment regions at [0.1, 0.1, 0.5, 0.5]",
+      "expected_route": "medsam_segmentation",
+      "actual_route": "medsam_segmentation",
+      "model": "MedSAM-ViT-Base",
+      "success": true,
+      "routing_correct": true,
+      "saved_output_file": "/project/def-arbeltal/nat63/repos/aura_forked_private/agents/test_outputs/segmentation_out/test_2_Segment_regions_at_01_01_05_05_20251022_064411.json"
+    },
+    {
+      "test": 3,
+      "prompt": "Generate anatomical masks for lung regions",
+      "expected_route": "anatomical_segmentation",
+      "actual_route": "anatomical_segmentation",
+      "model": "PSPNet-TorchXRayVision",
+      "success": true,
+      "routing_correct": true,
+      "saved_output_file": "/project/def-arbeltal/nat63/repos/aura_forked_private/agents/test_outputs/segmentation_out/test_3_Generate_anatomical_masks_for_lung_regions_20251022_064411.json"
+    }
+  ],
+  "saved_files": [
+    "/project/def-arbeltal/nat63/repos/aura_forked_private/agents/test_outputs/segmentation_out/test_1_Detect_pathologies_in_this_chest_X-ray_20251022_064411.json",
+    "/project/def-arbeltal/nat63/repos/aura_forked_private/agents/test_outputs/segmentation_out/test_2_Segment_regions_at_01_01_05_05_20251022_064411.json",
+    "/project/def-arbeltal/nat63/repos/aura_forked_private/agents/test_outputs/segmentation_out/test_3_Generate_anatomical_masks_for_lung_regions_20251022_064411.json"
+  ],
+  "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/images/normal.jpeg"
+}

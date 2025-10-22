@@ -1,0 +1,19 @@
+{
+  "timestamp": "20251022_064610",
+  "test_number": 2,
+  "prompt": "Segment regions at [0.1, 0.1, 0.5, 0.5]",
+  "expected_route": "medsam_segmentation",
+  "result": {
+    "text": "MedSAM segmentation completed. Processed 1 regions.",
+    "answer": {
+      "error": "Failed to load MedSAM model from cache: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+    },
+    "model": "MedSAM-ViT-Base",
+    "route": "medsam_segmentation",
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/images/normal.jpeg",
+    "segmentation": {
+      "error": "Failed to load MedSAM model from cache: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+    }
+  },
+  "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/images/normal.jpeg"
+}

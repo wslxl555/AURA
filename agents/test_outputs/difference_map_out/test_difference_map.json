@@ -1,0 +1,76 @@
+[
+  {
+    "case_number": 0,
+    "original_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64541/study1/view1_frontal.jpg",
+    "counterfactual_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/agents/temp_counterfactuals/test_counterfactual_0_brightness.png",
+    "modification_type": "brightness",
+    "description": "Brightness modification test",
+    "prompt_text": "Generate a difference map between these two chest X-ray images",
+    "method": "direct_tool_call",
+    "labels": {
+      "cardiomegaly": 1.0,
+      "pleural_effusion": 0.0,
+      "pneumonia": 0.0
+    },
+    "route": "difference_map_direct",
+    "success": true,
+    "difference_map_path": "statics/output_counterfactuals/test_counterfactual_0_brightness_20251022_073118.png",
+    "statistics": {
+      "max_difference": 1.0,
+      "mean_difference": 0.19685766100883484,
+      "change_percentage": 13.629531860351562,
+      "significant_pixels": 35729,
+      "total_pixels": 262144
+    },
+    "answer": "{'difference_map_path': 'statics/output_counterfactuals/test_counterfactual_0_brightness_20251022_073118.png', 'max_difference': 1.0, 'mean_difference': 0.19685766100883484, 'median_difference': 0.14279280602931976, 'std_difference': 0.207121804356575, 'changed_pixels_significant': 35729, 'changed_p...",
+    "processing_time": 0.04
+  },
+  {
+    "case_number": 1,
+    "original_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64542/study1/view1_frontal.jpg",
+    "counterfactual_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/agents/temp_counterfactuals/test_counterfactual_1_brightness.png",
+    "modification_type": "brightness",
+    "description": "Brightness modification test",
+    "prompt_text": "Generate a difference map between these two chest X-ray images",
+    "method": "direct_tool_call",
+    "labels": {
+      "cardiomegaly": 0.0,
+      "pleural_effusion": 0.0,
+      "pneumonia": 0.0
+    },
+    "route": "difference_map_direct",
+    "success": true,
+    "difference_map_path": "statics/output_counterfactuals/test_counterfactual_1_brightness_20251022_073118.png",
+    "statistics": {
+      "max_difference": 1.0,
+      "mean_difference": 0.19196975231170654,
+      "change_percentage": 14.551925659179688,
+      "significant_pixels": 38147,
+      "total_pixels": 262144
+    },
+    "answer": "{'difference_map_path': 'statics/output_counterfactuals/test_counterfactual_1_brightness_20251022_073118.png', 'max_difference': 1.0, 'mean_difference': 0.19196975231170654, 'median_difference': 0.14240457117557526, 'std_difference': 0.2069305032491684, 'changed_pixels_significant': 38147, 'changed_...",
+    "processing_time": 0.05
+  },
+  {
+    "case_number": "sample_test",
+    "original_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/images/normal.jpeg",
+    "counterfactual_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/agents/temp_counterfactuals/modified_sample.png",
+    "modification_type": "brightness",
+    "description": "Sample image brightness test",
+    "prompt_text": "Create a difference map between these two X-ray images to highlight the changes",
+    "method": "direct_tool_call",
+    "labels": {
+      "test_case": true
+    },
+    "route": "difference_map_direct",
+    "success": true,
+    "difference_map_path": "statics/output_counterfactuals/modified_sample_20251022_073118.png",
+    "statistics": {
+      "max_difference": 1.0,
+      "mean_difference": 0.2040850967168808,
+      "change_percentage": 33.97064208984375
+    },
+    "answer": "{'difference_map_path': 'statics/output_counterfactuals/modified_sample_20251022_073118.png', 'max_difference': 1.0, 'mean_difference': 0.2040850967168808, 'median_difference': 0.1845727264881134, 'std_difference': 0.19844229519367218, 'changed_pixels_significant': 89052, 'changed_pixels_moderate': ...",
+    "processing_time": 0.05
+  }
+]

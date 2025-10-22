@@ -1,0 +1,62 @@
+[
+  {
+    "case_number": 0,
+    "prompt_text": "Add pleural effusion to this chest X-ray",
+    "tool_type": "radedit",
+    "target": "pleural_effusion",
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64542/study1/view1_frontal.jpg",
+    "labels": {
+      "cardiomegaly": 0.0,
+      "pleural_effusion": 0.0
+    },
+    "route": "counterfactual",
+    "success": "statics/output_counterfactuals/add_pleural_effusion_to_this_chest_xray_w7.5_full_image_20251022_070955.png",
+    "answer": "{'original_image_path': '/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64542/study1/view1_frontal.jpg', 'transformed_input_path': 'statics/output_counterfactuals/add_pleural_...",
+    "processing_time": 238.97
+  },
+  {
+    "case_number": 1,
+    "prompt_text": "Remove cardiomegaly from this chest X-ray",
+    "tool_type": "radedit",
+    "target": "cardiomegaly",
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64541/study1/view1_frontal.jpg",
+    "labels": {
+      "cardiomegaly": 1.0,
+      "pleural_effusion": 0.0
+    },
+    "route": "counterfactual",
+    "success": "statics/output_counterfactuals/remove_cardiomegaly_from_this_chest_xray_w7.5_full_image_20251022_071353.png",
+    "answer": "{'original_image_path': '/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64541/study1/view1_frontal.jpg', 'transformed_input_path': 'statics/output_counterfactuals/remove_cardi...",
+    "processing_time": 240.78
+  },
+  {
+    "case_number": 1,
+    "prompt_text": "Add pleural effusion to this chest X-ray",
+    "tool_type": "radedit",
+    "target": "pleural_effusion",
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64541/study1/view1_frontal.jpg",
+    "labels": {
+      "cardiomegaly": 1.0,
+      "pleural_effusion": 0.0
+    },
+    "route": "counterfactual",
+    "success": "statics/output_counterfactuals/add_pleural_effusion_to_this_chest_xray_w7.5_full_image_20251022_071754.png",
+    "answer": "{'original_image_path': '/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64541/study1/view1_frontal.jpg', 'transformed_input_path': 'statics/output_counterfactuals/add_pleural_...",
+    "processing_time": 241.18
+  },
+  {
+    "case_number": 1,
+    "prompt_text": "Remove cardiomegaly",
+    "tool_type": "prism",
+    "target": "cardiomegaly",
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64541/study1/view1_frontal.jpg",
+    "labels": {
+      "cardiomegaly": 1.0,
+      "pleural_effusion": 0.0
+    },
+    "route": "counterfactual",
+    "success": "statics/output_counterfactuals/remove_cardiomegaly_w7.5_full_image_20251022_072155.png",
+    "answer": "{'original_image_path': '/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64541/study1/view1_frontal.jpg', 'transformed_input_path': 'statics/output_counterfactuals/remove_cardi...",
+    "processing_time": 241.28
+  }
+]

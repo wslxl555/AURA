@@ -1,0 +1,22 @@
+[
+  {
+    "thread_id": "dummy_thread",
+    "run_id": "dummy_run",
+    "case_number": 0,
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64541/study1/view1_frontal.jpg",
+    "ground_truth_label": "Frontal",
+    "llm_output": "Frontal",
+    "route": "vqa",
+    "model": "CheXagent-8b"
+  },
+  {
+    "thread_id": "dummy_thread",
+    "run_id": "dummy_run",
+    "case_number": 1,
+    "image_path": "/project/def-arbeltal/nat63/repos/aura_forked_private/data/valid/patient64542/study1/view2_lateral.jpg",
+    "ground_truth_label": "Lateral",
+    "llm_output": "Lateral",
+    "route": "vqa",
+    "model": "CheXagent-8b"
+  }
+]
